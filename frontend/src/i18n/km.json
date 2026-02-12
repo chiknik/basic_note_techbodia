@@ -1,0 +1,54 @@
+{
+  "common": {
+    "loading": "កំពុងផ្ទុក...",
+    "pleaseWait": "សូមរង់ចាំ...",
+    "cancel": "បោះបង់",
+    "save": "រក្សាទុក",
+    "create": "បង្កើត",
+    "update": "ធ្វើបច្ចុប្បន្នភាព",
+    "edit": "កែសម្រួល",
+    "delete": "លុប",
+    "logout": "ចាកចេញ",
+    "noContent": "គ្មានមាតិកា"
+  },
+  "auth": {
+    "signIn": "ចូល",
+    "createAccount": "បង្កើតគណនី",
+    "register": "ចុះឈ្មោះ",
+    "username": "ឈ្មោះអ្នកប្រើ",
+    "email": "អ៊ីមែល",
+    "password": "ពាក្យសម្ងាត់",
+    "usernamePlaceholder": "ឈ្មោះរបស់អ្នក",
+    "emailPlaceholder": "you@example.com",
+    "passwordPlaceholder": "យ៉ាងតិច ៦ តួអក្សរ",
+    "alreadyHaveAccount": "មានគណនីរួចហើយ?",
+    "dontHaveAccount": "មិនមានគណនី?",
+    "errorGeneric": "មានបញ្ហាកើតឡើង"
+  },
+  "notes": {
+    "title": "កំណត់ត្រា",
+    "newNote": "+ កំណត់ត្រាថ្មី",
+    "editNote": "កែកំណត់ត្រា",
+    "searchPlaceholder": "ស្វែងរកកំណត់ត្រា...",
+    "dateCreated": "កាលបរិច្ឆេទបង្កើត",
+    "dateUpdated": "កាលបរិច្ឆេទធ្វើបច្ចុប្បន្នភាព",
+    "titleSort": "ចំណងជើង",
+    "newest": "ថ្មីបំផុត",
+    "oldest": "ចាស់បំផុត",
+    "noNotesYet": "មិនទាន់មានកំណត់ត្រា",
+    "noNotesHint": "បង្កើតកំណត់ត្រាដំបូងរបស់អ្នក",
+    "noteTitle": "ចំណងជើង",
+    "noteContent": "មាតិកា",
+    "noteTitlePlaceholder": "ចំណងជើងកំណត់ត្រា",
+    "noteContentPlaceholder": "សរសេរកំណត់ត្រារបស់អ្នក...",
+    "confirmDelete": "លុបកំណត់ត្រានេះ?",
+    "gridView": "ទិដ្ឋភាពក្រឡា",
+    "listView": "ទិដ្ឋភាពបញ្ជី",
+    "createdAt": "បង្កើតនៅ",
+    "updatedAt": "ធ្វើបច្ចុប្បន្នភាពនៅ",
+    "close": "បិទ"
+  },
+  "validation": {
+    "required": "ត្រូវការបំពេញវាល​នេះ"
+  }
+}

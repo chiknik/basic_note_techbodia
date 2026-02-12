@@ -1,0 +1,346 @@
+========================================================
+  TechBodia Notes App — Development Steps
+========================================================
+
+Tech Stack:
+  - Frontend: Vue 3 + TypeScript + Tailwind CSS + Vite
+  - Backend:  C# ASP.NET Core Web API (.NET 10)
+  - Database: SQLite (via Dapper ORM)
+  - Auth:     JWT + BCrypt password hashing
+
+========================================================
+  Command Lines Reference
+========================================================
+
+--- Backend Commands ---
+
+# Create the ASP.NET Core Web API project
+dotnet new webapi -n backend
+
+# Install NuGet packages
+dotnet add package Dapper --version 2.1.66
+dotnet add package Microsoft.Data.Sqlite --version 10.0.2
+dotnet add package Microsoft.AspNetCore.Authentication.JwtBearer --version 10.0.2
+dotnet add package BCrypt.Net-Next --version 4.0.3
+
+# Restore dependencies
+dotnet restore
+
+# Run the backend (starts on http://localhost:5008)
+cd backend
+dotnet run
+
+# Build the backend (without running)
+dotnet build
+
+--- Frontend Commands ---
+
+# Create Vue 3 + TypeScript project with Vite
+npm create vite@latest frontend -- --template vue-ts
+
+# Install project dependencies
+cd frontend
+npm install
+
+# Install runtime packages
+npm install vue-router pinia axios
+
+# Install dev dependencies (Tailwind CSS)
+npm install -D tailwindcss @tailwindcss/vite
+
+# Run the frontend dev server (starts on http://localhost:5173)
+npm run dev
+
+# Type-check the project
+npx vue-tsc --noEmit
+
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
+
+--- Running Both Together ---
+
+# Terminal 1 — Backend
+cd backend && dotnet run
+
+# Terminal 2 — Frontend
+cd frontend && npm run dev
+
+# Frontend proxies /api requests to backend at localhost:5008
+# (configured in vite.config.ts)
+
+--- Useful Commands ---
+
+# Check .NET SDK version
+dotnet --version
+
+# Check Node.js version
+node --version
+
+# Check npm version
+npm --version
+
+
+========================================================
+  Development Steps
+========================================================
+
+--------------------------------------------------------
+STEP 1: Backend Setup
+--------------------------------------------------------
+Commands:
+  dotnet new webapi -n backend
+  cd backend
+  dotnet add package Dapper --version 2.1.66
+  dotnet add package Microsoft.Data.Sqlite --version 10.0.2
+  dotnet add package Microsoft.AspNetCore.Authentication.JwtBearer --version 10.0.2
+  dotnet add package BCrypt.Net-Next --version 4.0.3
+
+- Created ASP.NET Core Web API project
+- Installed packages: Dapper, Microsoft.Data.Sqlite,
+  Microsoft.AspNetCore.Authentication.JwtBearer, BCrypt.Net-Next
+- Configured Program.cs with dependency injection, CORS,
+  JWT authentication middleware, and routing
+
+--------------------------------------------------------
+STEP 2: Database Layer
+--------------------------------------------------------
+Commands:
+  (no extra commands — DatabaseInitializer runs on app startup via dotnet run)
+
+- Created DatabaseInitializer.cs to auto-create SQLite schema on startup
+- Tables created:
+    * Users  (Id, Username, Email, PasswordHash, CreatedAt)
+    * Notes  (Id, Title, Content, CreatedAt, UpdatedAt, UserId)
+- Email has a unique constraint; Notes has a foreign key to Users
+
+--------------------------------------------------------
+STEP 3: Backend Models & DTOs
+--------------------------------------------------------
+Commands:
+  (no extra commands — code files only)
+
+- Domain models: User.cs, Note.cs
+- DTOs with validation attributes:
+    * RegisterRequest (Username, Email, Password)
+    * LoginRequest (Email, Password)
+    * NoteRequest (Title required max 200, Content optional)
+    * NoteResponse (Id, Title, Content, CreatedAt, UpdatedAt)
+
+--------------------------------------------------------
+STEP 4: Repositories (Data Access)
+--------------------------------------------------------
+Commands:
+  (no extra commands — code files only)
+
+- UserRepository.cs
+    * GetByEmailAsync — find user by email
+    * CreateAsync — insert new user
+- NoteRepository.cs
+    * GetAllByUserIdAsync — list notes with search, sort
+    * GetByIdAsync — single note (user-scoped)
+    * CreateAsync, UpdateAsync, DeleteAsync
+    * All queries use parameterized SQL (SQL injection safe)
+
+--------------------------------------------------------
+STEP 5: Services (Business Logic)
+--------------------------------------------------------
+Commands:
+  (no extra commands — code files only)
+
+- AuthService.cs
+    * Password hashing/verification with BCrypt
+    * JWT token generation with claims (UserId, Email, Username)
+- NoteService.cs
+    * CRUD operations with ownership validation
+    * Model-to-DTO mapping
+
+--------------------------------------------------------
+STEP 6: Controllers (API Endpoints)
+--------------------------------------------------------
+Commands:
+  # Verify backend compiles and runs
+  cd backend && dotnet build
+  cd backend && dotnet run
+
+- AuthController (/api/auth)
+    * POST /register — register new user, return JWT
+    * POST /login — authenticate, return JWT
+- NotesController (/api/notes) [Requires Authorization]
+    * GET    / — list notes (search, sortBy, sortOrder params)
+    * GET    /{id} — get single note
+    * POST   / — create note
+    * PUT    /{id} — update note
+    * DELETE /{id} — delete note
+    * All operations scoped to authenticated user
+
+--------------------------------------------------------
+STEP 7: Frontend Project Setup
+--------------------------------------------------------
+Commands:
+  npm create vite@latest frontend -- --template vue-ts
+  cd frontend
+  npm install
+  npm install vue-router pinia axios
+  npm install -D tailwindcss @tailwindcss/vite
+
+- Scaffolded Vue 3 + TypeScript project with Vite
+- Installed dependencies: vue-router, pinia, axios, tailwindcss
+- Configured vite.config.ts with API proxy to http://localhost:5008
+- Set up TypeScript config (strict mode)
+
+--------------------------------------------------------
+STEP 8: Frontend API & Auth Layer
+--------------------------------------------------------
+Commands:
+  (no extra commands — code files only)
+
+- Created api/axios.ts — centralized Axios instance
+    * Request interceptor: auto-injects JWT Bearer token
+    * Response interceptor: handles 401 by clearing auth and
+      redirecting to login
+- Created stores/authStore.ts (Pinia)
+    * State: token, username
+    * Actions: login(), register(), logout()
+    * Persists token/username in localStorage
+
+--------------------------------------------------------
+STEP 9: Frontend Routing
+--------------------------------------------------------
+Commands:
+  (no extra commands — code files only)
+
+- Created router/index.ts with routes:
+    * /login — LoginView (public, redirects if already logged in)
+    * / — NotesView (protected, requires auth)
+    * Catch-all redirects to /
+- Navigation guard checks localStorage for token
+
+--------------------------------------------------------
+STEP 10: Login & Register UI
+--------------------------------------------------------
+Commands:
+  # Verify frontend runs
+  cd frontend && npm run dev
+
+- Created LoginView.vue
+    * Toggle between Sign In and Create Account modes
+    * Fields: Email, Password (always); Username (register only)
+    * Form validation: required, email format, min length
+    * Loading state and error display
+    * Responsive centered card layout
+
+--------------------------------------------------------
+STEP 11: Notes State Management
+--------------------------------------------------------
+Commands:
+  (no extra commands — code files only)
+
+- Created stores/noteStore.ts (Pinia)
+    * State: notes array, loading, search, sortBy, sortOrder
+    * Actions: fetchNotes(), createNote(), updateNote(), deleteNote()
+    * Note interface: id, title, content, createdAt, updatedAt
+
+--------------------------------------------------------
+STEP 12: Notes UI Components
+--------------------------------------------------------
+Commands:
+  (no extra commands — code files only)
+
+- NoteCard.vue — individual note display
+    * Truncated title, 3-line content preview
+    * Formatted date (month day, year, time)
+    * Edit and Delete action buttons
+    * "No content" placeholder for empty notes
+- NoteList.vue — grid container
+    * Responsive grid: 1 col mobile, 2 tablet, 3 desktop
+    * Empty state: "No notes yet" with helpful hint
+- NoteForm.vue — modal dialog for create/edit
+    * Title (required, max 200 chars) and Content (optional)
+    * Pre-fills when editing, clears when creating
+    * Cancel and Save/Update buttons
+    * Backdrop click to close
+
+--------------------------------------------------------
+STEP 13: Notes View (Main Page)
+--------------------------------------------------------
+Commands:
+  (no extra commands — code files only)
+
+- Created NotesView.vue
+    * Search input with 300ms debounce
+    * Sort by: Date Created, Date Updated, Title
+    * Sort order: Newest / Oldest
+    * "+ New Note" button
+    * Delete confirmation dialog
+    * Auto-refetch on sort/search change
+
+--------------------------------------------------------
+STEP 14: App Shell & Navigation
+--------------------------------------------------------
+Commands:
+  # Verify full frontend compiles
+  cd frontend && npx vue-tsc --noEmit
+
+- Created App.vue
+    * Top nav bar (visible when authenticated)
+    * App title "Notes"
+    * Username display
+    * Logout button
+    * Router outlet for page content
+
+--------------------------------------------------------
+STEP 15: i18n (Internationalization) System
+--------------------------------------------------------
+Commands:
+  (no extra commands — code files only, mkdir for i18n folder)
+  mkdir -p frontend/src/i18n
+
+- Created frontend/src/i18n/index.ts
+    * useI18n() composable with t(), locale, setLocale()
+    * Reactive locale switching
+    * Persists language preference in localStorage
+- Created frontend/src/i18n/en.json — English translations
+- Created frontend/src/i18n/km.json — Khmer translations
+- Organized by section: common, auth, notes, validation
+
+--------------------------------------------------------
+STEP 16: Required Field Indicators & i18n Integration
+--------------------------------------------------------
+Commands:
+  # Verify everything compiles after changes
+  cd frontend && npx vue-tsc --noEmit
+
+- Added red asterisk (*) to all required field labels:
+    * LoginView: Username *, Email *, Password *
+    * NoteForm: Title * (Content stays without *)
+- Replaced ALL hardcoded strings with t() calls in:
+    * LoginView.vue — auth strings, errors, placeholders
+    * NoteForm.vue — form labels, buttons, modal title
+    * App.vue — nav title, logout button
+    * NotesView.vue — search, sort options, buttons, loading
+    * NoteList.vue — empty state messages
+    * NoteCard.vue — edit/delete labels, no-content text
+- Added locale switcher dropdown (EN/KM) in App.vue navbar
+
+
+========================================================
+  API Endpoints Reference
+========================================================
+
+--- Authentication (no token required) ---
+POST   /api/auth/register    Body: { username, email, password }
+                              Returns: { token, username }
+
+POST   /api/auth/login       Body: { email, password }
+                              Returns: { token, username }
+
+--- Notes (JWT token required in Authorization header) ---
+GET    /api/notes             Query: ?search=&sortBy=&sortOrder=
+GET    /api/notes/{id}        Returns single note
+POST   /api/notes             Body: { title, content }
+PUT    /api/notes/{id}        Body: { title, content }
+DELETE /api/notes/{id}        Returns 204 No Content
+

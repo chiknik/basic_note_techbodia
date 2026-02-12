@@ -1,0 +1,54 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "pleaseWait": "Please wait...",
+    "cancel": "Cancel",
+    "save": "Save",
+    "create": "Create",
+    "update": "Update",
+    "edit": "Edit",
+    "delete": "Delete",
+    "logout": "Logout",
+    "noContent": "No content"
+  },
+  "auth": {
+    "signIn": "Sign In",
+    "createAccount": "Create Account",
+    "register": "Register",
+    "username": "Username",
+    "email": "Email",
+    "password": "Password",
+    "usernamePlaceholder": "Your name",
+    "emailPlaceholder": "you@example.com",
+    "passwordPlaceholder": "Min 6 characters",
+    "alreadyHaveAccount": "Already have an account?",
+    "dontHaveAccount": "Don't have an account?",
+    "errorGeneric": "An error occurred"
+  },
+  "notes": {
+    "title": "Notes",
+    "newNote": "+ New Note",
+    "editNote": "Edit Note",
+    "searchPlaceholder": "Search notes...",
+    "dateCreated": "Date Created",
+    "dateUpdated": "Date Updated",
+    "titleSort": "Title",
+    "newest": "Newest",
+    "oldest": "Oldest",
+    "noNotesYet": "No notes yet",
+    "noNotesHint": "Create your first note to get started",
+    "noteTitle": "Title",
+    "noteContent": "Content",
+    "noteTitlePlaceholder": "Note title",
+    "noteContentPlaceholder": "Write your note...",
+    "confirmDelete": "Delete this note?",
+    "gridView": "Grid view",
+    "listView": "List view",
+    "createdAt": "Created",
+    "updatedAt": "Updated",
+    "close": "Close"
+  },
+  "validation": {
+    "required": "This field is required"
+  }
+}
